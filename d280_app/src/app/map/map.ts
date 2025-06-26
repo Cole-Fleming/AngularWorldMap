@@ -1,14 +1,35 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-map',
   standalone: false,
   templateUrl: './map.html',
-  styleUrl: './map.scss'
+  styleUrls: ['./map.scss']
 })
+export class Map implements AfterViewInit {
+  @ViewChild('svgMap', { static: true }) svgMap!: ElementRef<SVGSVGElement>;
 
-export class Map {
-  async getData(){
+  ngAfterViewInit(): void {
+    const svg = this.svgMap.nativeElement;
+    const paths = svg.querySelectorAll('path');
+
+    paths.forEach((path, index) => {
+      path.addEventListener('click', () => {
+        console.log(`Clicked on path index: ${index}`);
+        this.onPathClick(path);
+      });
+    });
+  }
+
+  onPathClick(path: SVGPathElement): void {
+    
+    console.log('Path clicked:', path);
+  }
+}
+    
+  /*async getData(){
+    onR(regionId: string): void {
+    console.log(`Clicked on region: ${regionId}`);
     let url= 'https://api.worldbank.org/V2/country/'+'?format=json'
     let response = await fetch(url);
     let data = await response.json();
@@ -28,4 +49,4 @@ export class Map {
 
 
 
-}
+}*/
