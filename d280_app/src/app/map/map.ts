@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, NgZone } from '@angular/core';
+import { CountryService } from '../country';
 
 @Component({
   selector: 'app-map',
@@ -6,8 +7,13 @@ import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
   templateUrl: './map.html',
   styleUrls: ['./map.scss']
 })
-export class Map implements AfterViewInit {
+
+
+export class MapComponent implements AfterViewInit {
   @ViewChild('svgMap', { static: true }) svgMap!: ElementRef<SVGSVGElement>;
+  selectedCountryData: any = null;
+
+  constructor(private countryService: CountryService, private ngZone: NgZone) {}
 
   ngAfterViewInit(): void {
     const svg = this.svgMap.nativeElement;
@@ -15,18 +21,36 @@ export class Map implements AfterViewInit {
 
     paths.forEach((path, index) => {
       path.addEventListener('click', () => {
-        console.log(`Clicked on path index: ${index}`);
-        this.onPathClick(path);
+        const countryCode = path.getAttribute('id'); // Must be 2-letter ISO code
+        if (countryCode) {
+          this.fetchCountryData(countryCode);
+        }
       });
     });
   }
+
 
   onPathClick(path: SVGPathElement): void {
     
     console.log('Path clicked:', path);
   }
+fetchCountryData(code: string): void {
+    this.countryService.getCountryInfo(code).subscribe({
+      next: (data) => {
+        if (data[1]) {
+          this.selectedCountryData = data[1][0];
+          console.log('Country data:', this.selectedCountryData);
+        } else {
+          console.warn('No data found for code:', code);
+        }
+      },
+      error: (err) => console.error('API error:', err)
+    });
+  }
 }
-    
+
+
+
   /*async getData(){
     onR(regionId: string): void {
     console.log(`Clicked on region: ${regionId}`);

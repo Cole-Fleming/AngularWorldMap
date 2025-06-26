@@ -774,41 +774,37 @@
                 name="Zimbabwe" id="zw" />
         </svg>
 
-<div class="card02">
-          <div id="name">
+<div class="card02" *ngIf="selectedCountryData">
+  <div id="name">
+    <h2>{{ selectedCountryData.name }}</h2>
+  </div>
+  <table class="infotable">
+    <tr>
+      <td>Country:</td>
+      <td>{{ selectedCountryData.name }}</td>
+    </tr>
+    <tr>
+      <td>Capital:</td>
+      <td>{{ selectedCountryData.capitalCity }}</td>
+    </tr>
+    <tr>
+      <td>Region:</td>
+      <td>{{ selectedCountryData.region?.value }}</td>
+    </tr>
+    <tr>
+      <td>Income Level:</td>
+      <td>{{ selectedCountryData.incomeLevel?.value }}</td>
+    </tr>
+    <tr>
+      <td>Longitude:</td>
+      <td>{{ selectedCountryData.longitude }}</td>
+    </tr>
+    <tr>
+      <td>Latitude:</td>
+      <td>{{ selectedCountryData.latitude }}</td>
+    </tr>
+  </table>
+</div>
 
-            </div>
-            <table class="infotable">
-              <tr>
-                <td>Country:</td>
-                <td id="namep">Name</td>
-              </tr>
-              <tr>
-                <td>Capital:</td>
-                <td id="cap">capitol</td>
-              </tr>
-              <tr>
-                <td>Region:</td>
-                <td id="reg">region</td>
-              </tr>
-              <tr>
-                <td>Income Level:</td>
-                <td id="income">income</td>
-              </tr>
-              <tr>
-                <td>Longitude:</td>
-                <td id="long">long</td>
-              </tr>
-              <tr>
-                <td>Latitude:</td>
-                <td id="lat">lat</td>
-              </tr>
-            </table>
-
-
-        
-        </div>
-
-    </div>
 <script src="map.js"></script>
 
