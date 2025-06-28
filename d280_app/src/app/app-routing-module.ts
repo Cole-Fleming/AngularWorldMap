@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { map } from 'rxjs';
+import { MapComponent } from './map/map';
 
 const routes: Routes = [
-  {path:'./map', component: Map}
+  { path: '', redirectTo: 'map', pathMatch: 'full' },
+  { path: 'map', component: MapComponent },
 ];
 
 @NgModule({
